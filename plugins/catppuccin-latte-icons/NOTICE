@@ -1,0 +1,21 @@
+Catppuccin Latte Icons for Winc
+===============================
+
+The icons and the extension and file name associations come from Catppuccin
+Icons for VS Code v1.26.0, flavor Latte:
+
+  https://github.com/catppuccin/vscode-icons/releases/tag/v1.26.0
+
+  extension/dist/latte/icons/<name>.svg  ->  icons/<name>.svg
+  extension/dist/latte/theme.json        ->  contributes.fileIcons
+                                              (fileExtensions and fileNames)
+
+Copyright (c) 2023 Catppuccin
+Copyright (c) 2023 thang-nm
+
+Those files are distributed under the MIT License, reproduced in LICENSE.
+
+The plugin manifest, the generator in scripts/generate_icons.py and the
+documentation are Copyright (c) 2026 deretame, also under the MIT License.
+
+Catppuccin is not affiliated with Winc or with this plugin.
