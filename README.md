@@ -41,6 +41,9 @@ winc plugin check plugins/catppuccin-latte-icons
 
 The pinned release and its SHA-256 are constants in the script. The icons are copied byte for byte;
 the file associations are read from the Latte icon theme and filtered to what Winc can express.
+Because Winc compares complete file names case-sensitively, the generator also adds the conventional
+spelling of names the upstream theme lowercases, such as `CMakeLists.txt`, `Dockerfile` and
+`README.md`.
 
 ## License
 

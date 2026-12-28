@@ -5,7 +5,7 @@
   "id": "deretame.catppuccin-latte-icons",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "winc": ">=0.4.0",
   "license": "MIT",
   "contributes": {
@@ -416,7 +416,8 @@
           "caddyfile"
         ],
         "fileNames": [
-          "caddyfile"
+          "caddyfile",
+          "Caddyfile"
         ]
       },
       {
@@ -429,13 +430,15 @@
       {
         "icon": "icons/cargo.svg",
         "fileNames": [
-          "cargo.toml"
+          "cargo.toml",
+          "Cargo.toml"
         ]
       },
       {
         "icon": "icons/cargo-lock.svg",
         "fileNames": [
-          "cargo.lock"
+          "cargo.lock",
+          "Cargo.lock"
         ]
       },
       {
@@ -458,7 +461,15 @@
           "changes",
           "changes.md",
           "changes.rst",
-          "changes.txt"
+          "changes.txt",
+          "CHANGELOG",
+          "CHANGELOG.md",
+          "CHANGELOG.rst",
+          "CHANGELOG.txt",
+          "CHANGES",
+          "CHANGES.md",
+          "CHANGES.rst",
+          "CHANGES.txt"
         ]
       },
       {
@@ -482,7 +493,9 @@
         ],
         "fileNames": [
           "cmakelists.txt",
-          "cmakecache.txt"
+          "cmakecache.txt",
+          "CMakeLists.txt",
+          "CMakeCache.txt"
         ]
       },
       {
@@ -503,14 +516,18 @@
         "fileNames": [
           "code_of_conduct.md",
           "code_of_conduct.txt",
-          "code_of_conduct"
+          "code_of_conduct",
+          "CODE_OF_CONDUCT.md",
+          "CODE_OF_CONDUCT.txt",
+          "CODE_OF_CONDUCT"
         ]
       },
       {
         "icon": "icons/codeowners.svg",
         "fileNames": [
           "codeowners",
-          "owners"
+          "owners",
+          "CODEOWNERS"
         ]
       },
       {
@@ -546,7 +563,11 @@
           "contributing.md",
           "contributing.rst",
           "contributing.txt",
-          "contributing"
+          "contributing",
+          "CONTRIBUTING.md",
+          "CONTRIBUTING.rst",
+          "CONTRIBUTING.txt",
+          "CONTRIBUTING"
         ]
       },
       {
@@ -791,7 +812,12 @@
           "containerfile.testing",
           "containerfile.ci",
           "containerfile.web",
-          "containerfile.worker"
+          "containerfile.worker",
+          "Dockerfile",
+          "Dockerfile.prod",
+          "Dockerfile.dev",
+          "Dockerfile.test",
+          "Containerfile"
         ]
       },
       {
@@ -1061,7 +1087,14 @@
           "matchfile",
           "deliverfile",
           "scanfile",
-          "gymfile"
+          "gymfile",
+          "Fastfile",
+          "Appfile",
+          "Snapfile",
+          "Matchfile",
+          "Deliverfile",
+          "Scanfile",
+          "Gymfile"
         ]
       },
       {
@@ -1387,7 +1420,8 @@
       {
         "icon": "icons/heroku.svg",
         "fileNames": [
-          "procfile"
+          "procfile",
+          "Procfile"
         ]
       },
       {
@@ -1700,7 +1734,9 @@
         ],
         "fileNames": [
           "justfile",
-          ".justfile"
+          ".justfile",
+          "Justfile",
+          ".Justfile"
         ]
       },
       {
@@ -1819,7 +1855,33 @@
           "unlicence",
           "licence.md",
           "licence.rst",
-          "licence.txt"
+          "licence.txt",
+          "COPYING",
+          "COPYING.md",
+          "COPYING.rst",
+          "COPYING.txt",
+          "LICENSE",
+          "LICENSE-agpl",
+          "LICENSE-apache",
+          "LICENSE-bsd",
+          "LICENSE-mit",
+          "LICENSE-gpl",
+          "LICENSE-lgpl",
+          "UNLICENSE",
+          "LICENSE.md",
+          "LICENSE.rst",
+          "LICENSE.txt",
+          "LICENCE",
+          "LICENCE-agpl",
+          "LICENCE-apache",
+          "LICENCE-bsd",
+          "LICENCE-mit",
+          "LICENCE-gpl",
+          "LICENCE-lgpl",
+          "UNLICENCE",
+          "LICENCE.md",
+          "LICENCE.rst",
+          "LICENCE.txt"
         ]
       },
       {
@@ -1956,7 +2018,10 @@
         "fileNames": [
           "makefile",
           "gnumakefile",
-          "kbuild"
+          "kbuild",
+          "Makefile",
+          "GNUmakefile",
+          "Kbuild"
         ]
       },
       {
@@ -2101,7 +2166,11 @@
           "directory.build.props",
           "directory.build.rsp",
           "directory.build.targets",
-          "directory.packages.props"
+          "directory.packages.props",
+          "Directory.Build.props",
+          "Directory.Build.rsp",
+          "Directory.Build.targets",
+          "Directory.Packages.props"
         ]
       },
       {
@@ -2213,7 +2282,8 @@
         "fileNames": [
           "nuget.config",
           ".nuspec",
-          "nuget.exe"
+          "nuget.exe",
+          "NuGet.config"
         ]
       },
       {
@@ -2605,7 +2675,8 @@
           "r"
         ],
         "fileNames": [
-          ".rhistory"
+          ".rhistory",
+          ".Rhistory"
         ]
       },
       {
@@ -2633,7 +2704,11 @@
           "readme.md",
           "readme.rst",
           "readme.txt",
-          "readme"
+          "readme",
+          "README.md",
+          "README.rst",
+          "README.txt",
+          "README"
         ]
       },
       {
@@ -2763,13 +2838,15 @@
       {
         "icon": "icons/ruby-gem.svg",
         "fileNames": [
-          "gemfile"
+          "gemfile",
+          "Gemfile"
         ]
       },
       {
         "icon": "icons/ruby-gem-lock.svg",
         "fileNames": [
-          "gemfile.lock"
+          "gemfile.lock",
+          "Gemfile.lock"
         ]
       },
       {
@@ -2831,7 +2908,10 @@
         "fileNames": [
           "security.md",
           "security.txt",
-          "security"
+          "security",
+          "SECURITY.md",
+          "SECURITY.txt",
+          "SECURITY"
         ]
       },
       {
@@ -3133,7 +3213,11 @@
           "taskfile.dist.yml",
           "taskfile.dist.yaml",
           ".taskrc.yml",
-          ".taskrc.yaml"
+          ".taskrc.yaml",
+          "Taskfile.yml",
+          "Taskfile.yaml",
+          "Taskfile.dist.yml",
+          "Taskfile.dist.yaml"
         ]
       },
       {
@@ -3180,7 +3264,9 @@
         ],
         "fileNames": [
           "todo.md",
-          "todos.md"
+          "todos.md",
+          "TODO.md",
+          "TODOS.md"
         ]
       },
       {

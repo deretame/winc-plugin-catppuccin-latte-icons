@@ -109,6 +109,96 @@ def read_theme(vsix: Path) -> tuple[dict[str, str], dict[str, str], dict[str, by
     return extensions, file_names, icons
 
 
+# VS Code matches `fileNames` case-insensitively, but Winc compares them exactly
+# (`crates/winc-syntax/src/lang/names.rs`). The Catppuccin theme lowercases every
+# name, so files such as CMakeLists.txt would fall back to the `.txt` icon. These
+# add the spelling the files actually use; the lowercased name stays, because the
+# theme lists it and projects may use it literally.
+FILE_NAME_CASES = {
+    "cmakelists.txt": "CMakeLists.txt",
+    "cmakecache.txt": "CMakeCache.txt",
+    "cargo.toml": "Cargo.toml",
+    "cargo.lock": "Cargo.lock",
+    "directory.build.props": "Directory.Build.props",
+    "directory.build.rsp": "Directory.Build.rsp",
+    "directory.build.targets": "Directory.Build.targets",
+    "directory.packages.props": "Directory.Packages.props",
+    "taskfile.yaml": "Taskfile.yaml",
+    "taskfile.yml": "Taskfile.yml",
+    "taskfile.dist.yaml": "Taskfile.dist.yaml",
+    "taskfile.dist.yml": "Taskfile.dist.yml",
+    "dockerfile": "Dockerfile",
+    "dockerfile.dev": "Dockerfile.dev",
+    "dockerfile.prod": "Dockerfile.prod",
+    "dockerfile.test": "Dockerfile.test",
+    "containerfile": "Containerfile",
+    "makefile": "Makefile",
+    "gnumakefile": "GNUmakefile",
+    "kbuild": "Kbuild",
+    "justfile": "Justfile",
+    ".justfile": ".Justfile",
+    ".rhistory": ".Rhistory",
+    "appfile": "Appfile",
+    "deliverfile": "Deliverfile",
+    "fastfile": "Fastfile",
+    "gymfile": "Gymfile",
+    "matchfile": "Matchfile",
+    "scanfile": "Scanfile",
+    "snapfile": "Snapfile",
+    "procfile": "Procfile",
+    "gemfile": "Gemfile",
+    "gemfile.lock": "Gemfile.lock",
+    "caddyfile": "Caddyfile",
+    "nuget.config": "NuGet.config",
+    "codeowners": "CODEOWNERS",
+}
+
+# Documents keep their lowercase extension and only uppercase the stem.
+FILE_NAME_CASE_PREFIXES = {
+    "readme": "README",
+    "license": "LICENSE",
+    "licence": "LICENCE",
+    "unlicense": "UNLICENSE",
+    "unlicence": "UNLICENCE",
+    "copying": "COPYING",
+    "changelog": "CHANGELOG",
+    "changes": "CHANGES",
+    "contributing": "CONTRIBUTING",
+    "code_of_conduct": "CODE_OF_CONDUCT",
+    "security": "SECURITY",
+    "todo": "TODO",
+    "todos": "TODOS",
+}
+
+
+def case_variants(name: str) -> list[str]:
+    """Return the conventional spellings of a lowercased theme file name."""
+    variants = []
+    exact = FILE_NAME_CASES.get(name)
+    if exact:
+        variants.append(exact)
+    for prefix, canonical in FILE_NAME_CASE_PREFIXES.items():
+        if name == prefix or name.startswith((prefix + ".", prefix + "-")):
+            variants.append(canonical + name[len(prefix) :])
+            break
+    return [variant for variant in dict.fromkeys(variants) if variant != name]
+
+
+# A few common spellings that must stay in the manifest; they cover the case
+# sensitivity Winc applies and fail the generator if a refactor drops them.
+REQUIRED_FILE_NAMES = (
+    "CMakeLists.txt",
+    "Cargo.toml",
+    "CODEOWNERS",
+    "Directory.Build.props",
+    "Dockerfile",
+    "LICENSE",
+    "Makefile",
+    "README.md",
+    "Taskfile.yml",
+)
+
+
 def build_entries(
     extensions: dict[str, str], file_names: dict[str, str]
 ) -> tuple[list[dict[str, object]], dict[str, list[str]]]:
@@ -118,7 +208,8 @@ def build_entries(
     )
     skipped: dict[str, list[str]] = {"extensions": [], "fileNames": []}
     seen_extensions: set[str] = set()
-    seen_file_names: set[str] = set()
+    file_name_owners: dict[str, str] = {}
+    accepted_names: list[tuple[str, str]] = []
 
     for extension, icon in extensions.items():
         name = extension.lower()
@@ -133,11 +224,28 @@ def build_entries(
     for file_name, icon in file_names.items():
         if not valid_file_name(file_name):
             skipped["fileNames"].append(file_name)
-        elif file_name in seen_file_names:
+        elif file_name in file_name_owners:
             skipped["fileNames"].append(file_name)
         else:
-            seen_file_names.add(file_name)
-            grouped[icon]["fileNames"].append(file_name)
+            file_name_owners[file_name] = icon
+            accepted_names.append((file_name, icon))
+
+    for file_name, icon in accepted_names:
+        grouped[icon]["fileNames"].append(file_name)
+
+    # Add the real-world spelling only after every name from the theme is owned,
+    # so a variant can never steal a name that the theme maps to another icon.
+    for file_name, icon in accepted_names:
+        for variant in case_variants(file_name):
+            if variant in file_name_owners:
+                if file_name_owners[variant] != icon:
+                    skipped["fileNames"].append(variant)
+                continue
+            if not valid_file_name(variant):
+                skipped["fileNames"].append(variant)
+                continue
+            file_name_owners[variant] = icon
+            grouped[icon]["fileNames"].append(variant)
 
     entries: list[dict[str, object]] = []
     for icon in sorted(grouped):
@@ -184,6 +292,14 @@ def check_icons(entries: list[dict[str, object]], icons: dict[str, bytes]) -> No
         raise SystemExit(f"{total} bytes of icons exceed the {MAX_ICON_BUDGET} budget")
 
 
+def check_names(entries: list[dict[str, object]]) -> None:
+    """Fail when the conventional spellings of common files are missing."""
+    names = {name for entry in entries for name in entry.get("fileNames", [])}
+    missing = [name for name in REQUIRED_FILE_NAMES if name not in names]
+    if missing:
+        raise SystemExit(f"Missing conventional file names: {missing}")
+
+
 def write_plugin(
     entries: list[dict[str, object]], icons: dict[str, bytes]
 ) -> tuple[int, int]:
@@ -213,6 +329,7 @@ def write_plugin(
         manifest_path.write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
+            newline="\n",
         )
         changed += 1
     return changed, removed
@@ -251,6 +368,7 @@ def main() -> int:
     extensions, file_names, icons = read_theme(vsix)
     entries, skipped = build_entries(extensions, file_names)
     check_icons(entries, icons)
+    check_names(entries)
 
     used_extensions = sum(len(entry.get("extensions", [])) for entry in entries)
     used_file_names = sum(len(entry.get("fileNames", [])) for entry in entries)

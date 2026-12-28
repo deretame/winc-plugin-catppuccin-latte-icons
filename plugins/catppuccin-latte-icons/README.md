@@ -8,13 +8,18 @@ files. Any other name keeps the built-in Winc icon.
 
 ## What is included
 
-388 colour SVG icons in 389 `fileIcons` entries, covering **727 extensions** and **1084 complete
+388 colour SVG icons in 389 `fileIcons` entries, covering **727 extensions** and **1170 complete
 file names**. `webpack` has 177 file names, so its entry is split in two to respect the
 128-names-per-entry limit.
 
+Winc matches complete file names case-sensitively, while VS Code does not. The upstream theme
+lowercases every name, so the plugin also lists the conventional spelling of common files such as
+`CMakeLists.txt`, `Dockerfile`, `Makefile`, `README.md`, `LICENSE` and `Cargo.toml`. The lowercased
+names stay as well.
+
 Examples: `main.rs` (crab), `main.py` (snake), `index.html`, `styles.css`, `app.ts`, `main.go`
-(gopher), `Dockerfile` and `compose.yaml` (whale), `Cargo.toml` (gear), `Makefile` (wrench),
-`package.json` (npm), `README.md`, `.gitignore`, `LICENSE`, `archive.zip`, `photo.png`, `video.mp4`.
+(gopher), `Dockerfile` and `compose.yaml` (whale), `Cargo.toml` (package), `Makefile` (wrench),
+`package.json` (package), `README.md`, `.gitignore`, `LICENSE`, `archive.zip`, `photo.png`, `video.mp4`.
 
 ## Requirements
 

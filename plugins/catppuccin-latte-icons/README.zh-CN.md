@@ -6,11 +6,15 @@
 
 ## 内容
 
-388 个彩色 SVG 图标，389 个 `fileIcons` 条目，覆盖 **727 个扩展名**与 **1084 个完整文件名**。
+388 个彩色 SVG 图标，389 个 `fileIcons` 条目，覆盖 **727 个扩展名**与 **1170 个完整文件名**。
 `webpack` 有 177 个文件名，因此条目拆成两个，以满足每个条目最多 128 个名称的限制。
 
+Winc 对完整文件名区分大小写，而 VS Code 不区分。上游主题把小写形式作为键，因此插件同时列出常见
+文件的习惯写法，例如 `CMakeLists.txt`、`Dockerfile`、`Makefile`、`README.md`、`LICENSE` 与
+`Cargo.toml`；小写名称也保留。
+
 例如：`main.rs`（螃蟹）、`main.py`（蛇）、`index.html`、`styles.css`、`app.ts`、`main.go`、
-`Dockerfile` 与 `compose.yaml`（鲸鱼）、`Cargo.toml`（齿轮）、`Makefile`（扳手）、
+`Dockerfile` 与 `compose.yaml`（鲸鱼）、`Cargo.toml`（包裹）、`Makefile`（扳手）、
 `package.json`、`README.md`、`.gitignore`、`LICENSE`、`archive.zip`、`photo.png`。
 
 ## 要求
